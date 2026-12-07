@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python Digital Lab</title><style>
+:root{color-scheme:light;--bg:#f2f6fc;--panel:#fff;--ink:#172b45;--muted:#52647a;--line:#d5e0ed;--accent:#175ca5;--soft:#e6f0ff}html[data-theme=dark]{color-scheme:dark;--bg:#101827;--panel:#1b293d;--ink:#eef5ff;--muted:#b8c8dd;--line:#35475e;--accent:#8cc4ff;--soft:#263b55}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}a{color:var(--accent)}header{background:#122d4e;color:white;padding:55px max(5%,calc((100% - 1150px)/2));border-bottom:6px solid #ffd343}header h1{font-size:clamp(2rem,6vw,4rem);line-height:1.1;margin:15px 0}header p{max-width:680px}header strong{color:#ffd343}nav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 5%}nav a{text-decoration:none;font-weight:650}main{max-width:1150px;margin:auto;padding:20px}section{scroll-margin-top:125px;margin:36px 0}h2{font-size:1.7rem}h3{margin:0 0 8px}button,input,select,textarea{font:inherit}button,select,input{border:1px solid var(--line);border-radius:8px;padding:10px 13px;background:var(--panel);color:var(--ink)}button{cursor:pointer;font-weight:650}button:hover,button[aria-pressed=true]{background:var(--soft)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.card p{color:var(--muted)}.tag{font-size:.8rem;color:var(--accent);font-weight:bold;text-transform:uppercase;letter-spacing:.06em}.controls{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}.controls input{flex:1;min-width:180px}.symbols{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}.symbols button{display:flex;flex-direction:column;align-items:center}.symbols b{font-size:1.6rem}.symbols small{font-size:.75rem;font-weight:400}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;background:var(--panel)}td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line)}code,textarea{font-family:ui-monospace,Consolas,monospace}textarea{width:100%;min-height:230px;background:#101b2c;color:#e6f0ff;border:1px solid #456080;border-radius:10px;padding:15px;tab-size:4;resize:vertical}.question{margin:12px 0}.question input{width:100%}.feedback{min-height:1.6em;font-weight:600}.good{color:var(--accent)}.bad{color:#b45309}#notice{position:fixed;bottom:15px;right:15px;background:#122d4e;color:white;padding:12px 20px;border-radius:10px;z-index:10}footer{text-align:center;padding:30px;border-top:1px solid var(--line)}[hidden]{display:none!important}canvas{max-width:100%;background:white;border:1px solid var(--line);border-radius:8px}pre{white-space:pre-wrap} @media(max-width:600px){nav{position:static}section{scroll-margin-top:10px}}
+</style></head><body><header><strong>ЦИФРОВА МАЙСТЕРНЯ • ІНФОРМАТИКА</strong><h1>🐍 Python Digital Lab</h1><p>Від першого рядка коду до власного цифрового проєкту. Навчайся • Програмуй • Експериментуй • Створюй.</p></header><nav><a href="#resources">Ресурси</a><a href="#keyboard">Клавіатура</a><a href="#style">PEP 8</a><a href="#quiz">Тренажер</a><a href="#lab">Код</a><a href="#turtle">Turtle</a><button id="theme" type="button">🌙 Тема</button></nav><main>
+<section id="resources"><h2>01 / Каталог ресурсів</h2><div class="controls"><input id="search" type="search" placeholder="Пошук: Turtle, Python, ШІ…" aria-label="Пошук ресурсів"><select id="category" aria-label="Категорія"><option value="">Усі категорії</option></select></div><p id="count" aria-live="polite"></p><div id="cards" class="grid"></div></section>
+<section id="keyboard"><h2>02 / Клавіатурна скарбничка</h2><p>Натисни символ для копіювання. Комбінації для ENG (US), якщо не зазначено інше. Win + Space — перемикання розкладки Windows.</p><div id="symbols" class="symbols"></div><p>У Word: введи код Unicode та натисни Alt + X. Для інших програм Windows: Win + R → charmap. Alt-коди залежать від цифрового блока та системи.</p></section>
+<section id="style"><h2>03 / Культура коду • PEP 8</h2><div class="grid"><article class="card"><h3>Відступи</h3><p>4 пробіли на рівень вкладеності. Не змішуй табуляцію з пробілами.</p><pre>for i in range(5):\n    print(i)</pre></article><article class="card"><h3>Пробіли та дужки</h3><p>Не додавай пробіли всередині дужок або перед дужкою виклику функції. Після коми — пробіл.</p><pre>print(1, 2)\nx = 5 + 3</pre></article><article class="card"><h3>Назви та коментарі</h3><p>Змінні й функції: snake_case. Класи: CapWords. Коментар пояснює мету коду.</p><pre>total_score = 10\n# Підсумок</pre></article></div><div class="scroll"><table><thead><tr><th>Нерекомендовано</th><th>Рекомендовано</th></tr></thead><tbody id="rules"></tbody></table></div><p><a href="https://peps.python.org/pep-0008/" target="_blank" rel="noopener">Офіційний PEP 8</a>. Стиль і синтаксис — різні поняття.</p></section>
+<section id="quiz"><h2>04 / Інтерактивний тренажер</h2><div class="card"><label for="quizMode">Режим</label> <select id="quizMode"><option value="code">Оформлення Python</option><option value="text">Оформлення тексту</option><option value="keys">Клавіатурні символи</option></select><div id="questions"></div><div class="controls"><button id="check">Перевірити</button><button id="reset">Спочатку</button></div><p id="score" aria-live="polite"></p></div></section>
+<section id="lab"><h2>05 / Бібліотека програм</h2><div class="card"><label for="example">Обери приклад</label> <select id="example"></select><p id="description"></p><textarea id="editor" spellcheck="false" aria-label="Редактор програмного коду Python"></textarea><div class="controls"><button id="copyCode">Копіювати код</button><button id="downloadCode">Завантажити .py</button><button id="restore">Відновити приклад</button><a href="https://yepython.pp.ua/" target="_blank" rel="noopener">Відкрити ЄPython ↗</a></div><p>Редактор не виконує Python. Скопіюй код у зовнішній інтерпретатор або відкрий файл у Thonny / IDLE. Для Turtle потрібне середовище з графічною підтримкою.</p></div></section>
+<section id="turtle"><h2>06 / Turtle — геометрична лабораторія</h2><div class="card"><p>Симулятор правильного багатокутника. JavaScript малює попередній перегляд та генерує відповідний Python-код.</p><div class="controls"><label>Сторони <input id="sides" type="number" min="3" max="12" value="5"></label><label>Довжина <input id="length" type="number" min="20" max="120" value="70"></label><label>Колір <input id="color" type="color" value="#175ca5"></label><button id="draw">Побудувати</button></div><canvas id="canvas" width="600" height="320" aria-label="Попередній перегляд багатокутника"></canvas><pre id="generated"></pre><div class="controls"><button id="copyGenerated">Копіювати Python</button><button id="downloadGenerated">Завантажити .py</button></div></div></section></main><footer>Python Digital Lab • Навчальний вебресурс • <button id="saveSite">Завантажити index.html</button></footer><div id="notice" role="status" hidden></div>
+<script>
+'use strict';const $=id=>document.getElementById(id);const groups={
+'Онлайн-середовища':[
+['ЄPython','https://yepython.pp.ua/','Українське навчальне середовище'],['Programiz','https://www.programiz.com/python-programming/online-compiler/','Виконання Python'],['Online Python','https://www.online-python.com/','Інтерпретатор'],['OnlineGDB','https://www.onlinegdb.com/online_python_compiler','Налагодження'],['Python Tutor','https://pythontutor.com/','Покрокова візуалізація'],['Google Colab','https://colab.research.google.com/','Обчислення та аналіз даних'],['Replit','https://replit.com/','Програмні проєкти'],['IT-M Education','https://it-m.education/python','Python і графіка']],
+'Графіка і творчість':[['Trinket Python','https://trinket.io/python','Онлайн Python'],['Trinket Turtle','https://trinket.io/turtle','Черепашача графіка'],['Turtle','https://docs.python.org/uk/3/library/turtle.html','Документація'],['Pygame','https://www.pygame.org/docs/','Ігри'],['Processing Python Mode','https://py.processing.org/','Алгоритмічне мистецтво'],['Matplotlib','https://matplotlib.org/','Графіки'],['Desmos','https://www.desmos.com/calculator?lang=uk','Математичне мистецтво']],
+'Курси та тренажери':[['ІТ-студії','https://it-osvita.diia.gov.ua/','Українські навчальні матеріали'],['ВШО','https://lms.e-school.net.ua/','Уроки та тести'],['W3Schools','https://www.w3schools.com/python/','Інтерактивний підручник'],['LearnPython','https://www.learnpython.org/','Уроки'],['CodeCombat','https://codecombat.com/','Ігрове навчання'],['CheckiO','https://py.checkio.org/','Логічні задачі'],['CodingBat','https://codingbat.com/python','Вправи'],['E-olymp','https://www.eolymp.com/','Алгоритми'],['HackerRank','https://www.hackerrank.com/domains/python','Практичні задачі']],
+'Підручники і довідники':[['Креативне програмування — Р. Л. Авсієвич','https://online.fliphtml5.com/rtngn/lsqj/#p=2','Посібник 2025'],['ІТ-книга','https://itknyga.com.ua/itknyga/','Навчальна платформа'],['Python.org','https://www.python.org/','Офіційний сайт'],['Документація українською','https://docs.python.org/uk/3/','Довідник Python'],['PEP 8','https://peps.python.org/pep-0008/','Стиль коду'],['IDLE — довідка','https://docs.python.org/3/library/idle.html','Документація редактора']],
+'Встановлення IDE':[['Python IDLE','https://www.python.org/downloads/','Встановлення Python'],['Thonny','https://thonny.org/','IDE для початківців'],['PyCharm','https://www.jetbrains.com/pycharm/download/','IDE Python'],['Visual Studio Code','https://code.visualstudio.com/','Редактор коду']],
+'ШІ-помічники':[['ChatGPT','https://chatgpt.com/','Пояснення коду'],['Gemini','https://gemini.google.com/','ШІ-помічник'],['Copilot','https://copilot.microsoft.com/','ШІ-помічник'],['Perplexity','https://www.perplexity.ai/','Пошук'],['GitHub Copilot','https://github.com/features/copilot','Допомога з кодом']],
+'Публікація проєктів':[['GitHub','https://github.com/','Репозиторії'],['GitHub Pages','https://pages.github.com/','Статичні сайти'],['Streamlit','https://streamlit.io/','Python вебзастосунки'],['Hugging Face Spaces','https://huggingface.co/spaces','Розміщення застосунків']]};
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}for(const g of Object.keys(groups))$('category').append(new Option(g,g));function render(){const q=$('search').value.toLowerCase().trim(),cat=$('category').value;$('cards').replaceChildren();let n=0;for(const [g,items] of Object.entries(groups)){if(cat&&cat!==g)continue;for(const [name,url,desc] of items){if(!`${name} ${desc} ${g} ${url}`.toLowerCase().includes(q))continue;const c=el('article',undefined,'card'),a=el('a','Відкрити ресурс ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';c.append(el('div',g,'tag'),el('h3',name),el('p',desc),a);$('cards').append(c);n++}}$('count').textContent=n?`Знайдено ресурсів: ${n}`:'Нічого не знайдено. Зміни запит.'} $('search').oninput=render;$('category').onchange=render;render();
+let timer;function notice(t){$('notice').textContent=t;$('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,2500)}async function copy(t){try{await navigator.clipboard.writeText(t);notice('Скопійовано!')}catch{const a=el('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();notice(ok?'Скопійовано!':'Копіювання недоступне. Виділи текст вручну.')}}function download(t,name,type='text/plain'){const u=URL.createObjectURL(new Blob([t],{type})),a=el('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}let theme='light';try{theme=localStorage.getItem('python-lab-theme')|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}function setTheme(){document.documentElement.dataset.theme=theme;$('theme').textContent=theme==='dark'?'☀️ Світла тема':'🌙 Темна тема';try{localStorage.setItem('python-lab-theme',theme)}catch{}}$('theme').onclick=()=>{theme=theme==='dark'?'light':'dark';setTheme()};setTheme();
+const symbols=[['№','UKR Shift + 3'],['§','Word 00A7 Alt+X'],['–','Word 2013 Alt+X'],['—','Word 2014 Alt+X'],['«','Word 00AB Alt+X'],['»','Word 00BB Alt+X'],['’','Word 2019 Alt+X'],['…','Word 2026 Alt+X'],['(', 'Shift + 9'],[')','Shift + 0'],['[','['],[']',']'],['{','Shift + ['],['}','Shift + ]'],['#','Shift + 3'],['@','Shift + 2'],[':','Shift + ;'],[';',';'],['_','Shift + -'],['+','Shift + ='],['=','='],['*','Shift + 8'],['%','Shift + 5'],['!','Shift + 1'],['<','Shift + ,'],['>','Shift + .'],['/','/'],['\\','\\'],['"',"Shift + '"],["'","'"],['π','Word 03C0 Alt+X'],['√','Word 221A Alt+X'],['≠','Word 2260 Alt+X'],['₴','Word 20B4 Alt+X']];for(const [s,k] of symbols){const b=el('button');b.append(el('b',s),el('small',k));b.onclick=()=>copy(s);$('symbols').append(b)}
+const quizzes={code:[['print( "Python" )','print("Python")'],['a=5+3','a = 5 + 3'],['range( 1,10 )','range(1, 10)'],['if x>=5 :','if x >= 5:'],['numbers=[1,2,3]','numbers = [1, 2, 3]'],['print (a,b)','print(a, b)'],['numbers [ 0 ]','numbers[0]'],['def draw (x,y):','def draw(x, y):']],text:[['№51','№ 51'],['§5.4,с.102-107','§ 5.4, с. 102–107'],['« Текст »','«Текст»'],['Python—мова .','Python — мова.'],['( НУШ )','(НУШ)'],['Н.В.Морзе','Н. В. Морзе'],['25кг','25 кг']],keys:[['ENG: Shift + 3','#'],['UKR: Shift + 3','№'],['ENG: Shift + 9','('],['ENG: Shift + 0',')'],['ENG: Shift + [','{'],['Word: 00A7 + Alt + X','§'],['ENG: Shift + мінус','_']]};for(const [a,b] of quizzes.code){const tr=el('tr');for(const v of [a,b]){const td=el('td');td.append(el('code',v));tr.append(td)}$('rules').append(tr)}function quiz(){ $('questions').replaceChildren();$('score').textContent='';quizzes[$('quizMode').value].forEach(([q,a],i)=>{const d=el('div',undefined,'question'),l=el('label',`${i+1}. ${q}`),inp=el('input'),f=el('div',undefined,'feedback');inp.id='answer'+i;l.htmlFor=inp.id;inp.autocomplete='off';inp.spellcheck=false;f.id='feedback'+i;d.append(l,inp,f);$('questions').append(d)})} $('quizMode').onchange=quiz;$('reset').onclick=quiz;$('check').onclick=()=>{let n=0;const items=quizzes[$('quizMode').value];items.forEach(([q,a],i)=>{const ok=$('answer'+i).value===a;n+=Number(ok);const f=$('feedback'+i);f.textContent=ok?'✓ Правильно':'Зразок: '+a;f.className='feedback '+(ok?'good':'bad')});$('score').textContent=`Результат: ${n} / ${items.length}. Перевіряється точний запис за зразком.`};quiz();
+const examples=[['hello','Перший код','Виведення тексту',`name = input("Як тебе звати? ")
+print(f"Привіт, {name}!")`],['calculator','Калькулятор','Арифметичні операції',`a = float(input("a = "))
+b = float(input("b = "))
+print("Сума:", a + b)
+print("Добуток:", a * b)
+if b != 0:
+    print("Частка:", a / b)`],['loop','Цикл','Повторення команд',`for i in range(1, 11):
+    print(i, i ** 2)`],['condition','Розгалуження','Перевірка числа',`n = int(input("Число: "))
+if n % 2 == 0:
+    print("Парне")
+else:
+    print("Непарне")`],['function','Функції','Площа кола',`import math
+
+
+def area(r):
+    return math.pi * r ** 2
+
+
+print(area(5))`],['list','Списки','Середнє значення',`scores = [10, 12, 8, 11]
+print(sum(scores) / len(scores))`],['oop','Об’єкти та класи','Цифровий персонаж',`class Hero:
+    def __init__(self, name):
+        self.name = name
+
+    def greet(self):
+        print(f"Привіт! Я {self.name}.")
+
+
+hero = Hero("Python")
+hero.greet()`],['square','Turtle: квадрат','Цикл і повороти',`import turtle as t
+
+for i in range(4):
+    t.forward(100)
+    t.right(90)
+
+t.done()`],['star','Turtle: зірка','Геометричне мистецтво',`import turtle as t
+
+t.color("blue", "gold")
+t.begin_fill()
+for i in range(5):
+    t.forward(150)
+    t.right(144)
+t.end_fill()
+t.done()`],['flower','Turtle: квітка','Кола і повторення',`import turtle as t
+
+t.speed(0)
+t.color("purple")
+for i in range(12):
+    t.circle(60)
+    t.left(30)
+t.done()`],['spiral','Turtle: спіраль','Зміна довжини',`import turtle as t
+
+t.speed(0)
+for i in range(100):
+    t.forward(i * 2)
+    t.right(91)
+t.done()`],['fractal','Turtle: фрактальне дерево','Рекурсія',`import turtle as t
+
+
+def tree(length):
+    if length < 10:
+        return
+    t.forward(length)
+    t.left(30)
+    tree(length * 0.7)
+    t.right(60)
+    tree(length * 0.7)
+    t.left(30)
+    t.backward(length)
+
+
+t.speed(0)
+t.left(90)
+t.penup()
+t.goto(0, -180)
+t.pendown()
+tree(100)
+t.done()`]];for(const [id,name] of examples)$('example').append(new Option(name,id));function loadExample(){const e=examples.find(x=>x[0]===$('example').value);$('description').textContent=e[2];$('editor').value=e[3]}$('example').onchange=loadExample;$('restore').onclick=loadExample;$('copyCode').onclick=()=>copy($('editor').value);$('downloadCode').onclick=()=>download($('editor').value,$('example').value+'.py');$('editor').addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=e.target;a.setRangeText('    ',a.selectionStart,a.selectionEnd,'end')}});loadExample();
+function draw(){const n=Math.max(3,Math.min(12,Math.round(Number($('sides').value)||5))),l=Math.max(20,Math.min(120,Math.round(Number($('length').value)||70))),color=$('color').value;$('sides').value=n;$('length').value=l;const c=$('canvas'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);const r=l/(2*Math.sin(Math.PI/n)),scale=Math.min(1,135/r);ctx.beginPath();for(let i=0;i<n;i++){const a=2*Math.PI*i/n-Math.PI/2,x=300+r*scale*Math.cos(a),y=160+r*scale*Math.sin(a);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath();ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();$('generated').textContent=`import turtle as t\n\nt.color("${color}")\nfor i in range(${n}):\n    t.forward(${l})\n    t.left(360 / ${n})\nt.done()`} $('draw').onclick=draw;for(const id of ['sides','length','color'])$(id).onchange=draw;draw();$('copyGenerated').onclick=()=>copy($('generated').textContent);$('downloadGenerated').onclick=()=>download($('generated').textContent,'polygon.py');$('saveSite').onclick=async()=>{try{const r=await fetch(location.href);if(!r.ok)throw Error();download(await r.text(),'index.html','text/html')}catch{notice('Для локальної копії скористайся Ctrl+S у браузері.')}};
+</script></body></html>
